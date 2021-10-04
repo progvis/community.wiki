@@ -23,7 +23,7 @@ async function main() {
 
   while (things.length) {
     const result = await process(things.shift());
-    pv.step(); // // 👈 indicate you made some progress
+    pv.step();      // 👈 indicate you made some progress
     pv.log(result); // 👈 optionally log some stuff
   }
 
