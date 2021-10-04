@@ -13,21 +13,21 @@ Or specify it when you instantiate the client object…
 3. Use ProgVis in your programs…
 
 ```javascript
-import ProgVis from "progvis";
+import ProgVis from "progvis"; // 👈 include progvis
 
 async function main() {
   const things = await getThingsToProcess();
 
   // opts = { token: <ACCESS_TOKEN> }
-  const pv = new ProgVis("job_name", things.length, opts);
+  const pv = new ProgVis("job_name", things.length, opts); // 👈 create instance
 
   while (things.length) {
     const result = await process(things.shift());
-    pv.step(); // indicate you made some progress
-    pv.log(result); // optionally log some stuff
+    pv.step(); // // 👈 indicate you made some progress
+    pv.log(result); // 👈 optionally log some stuff
   }
 
-  pv.done(); // success OR pv.error(); for failure
+  pv.done(); // 👈 success OR pv.error() for failure
 }
 
 main();
